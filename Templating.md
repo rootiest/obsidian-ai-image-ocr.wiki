@@ -1,9 +1,9 @@
-# 🧱 Template Placeholder Reference
+# Template Placeholder Reference
 
 You can use these dynamic placeholders in your **output template**
 to customize the format of extracted text.
 
-## 🔤 Model & Provider
+## Model & Provider
 
 - `{{model.id}}` — The model ID (e.g. `gemini-flash-2.5`, `gpt-4o`)
 - `{{model.name}}` — The model model friendly name
@@ -12,7 +12,7 @@ to customize the format of extracted text.
 - `{{provider.id}}` — The provider ID (e.g. `ollama`, `gemini`, `custom`)
 - `{{provider.type}}` - The provider API type (e.g. `gemini`, `openai`)
 
-## 🖼️ Image Metadata
+## Image Metadata
 
 - `{{image.name}}` — Image filename without extension
 - `{{image.extension}}` — Image file extension (e.g. `png`, `jpg`)
@@ -29,7 +29,7 @@ to customize the format of extracted text.
 - `{{embed.url}}` — Image embed URL (if available)
 - `{{embed.path}}` — Image embed path (if available)
 
-## 📆 Date-Times
+## Date-Times
 
 Templated fields in the plugin settings support
 [moment.js](https://momentjs.com/docs/#/displaying/format/) date-time formatting.
@@ -56,7 +56,7 @@ Some examples of date-time formats you can use:
 > [possible character restrictions](./Tips#file-and-folder-naming)
 > in filenames or paths.
 
-## 📝 Example
+## Example
 
 - Base Header:
 

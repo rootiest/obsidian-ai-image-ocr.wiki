@@ -67,3 +67,13 @@ For reference, some commonly disallowed characters include:
 - `<` - Less Than
 - `>` - Greater Than
 - `|` - Vertical Bar / Pipe
+
+## Templating
+
+When constructing templates for filenames, folder names, or text headers/footers,
+keep in mind the following:
+
+- Placeholders that don't return a value will be replaced with an empty string.
+- Ensure proper use of newlines and spacing in your templates:
+  - The plugin will not automatically add any newlines or spaces.
+  - If your template lacks them, the output may appear cramped or misaligned.
