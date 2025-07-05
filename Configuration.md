@@ -40,10 +40,11 @@ Depending on the provider, you'll need to supply:
 
 When using the **Custom** provider:
 
-- `Custom Provider Friendly Name` – Optional name to display in results.
-- `API Endpoint` – Full URL to `/chat/completions` endpoint.
-- `Model Name` – ID of the model to use.
-- `API Key` – Optional key if the server requires it.
+- `Custom Provider Friendly Name`: Optional name to display in results.
+- `API Endpoint`: Full URL to `/chat/completions` endpoint.
+- `Model Name`: ID of the model to use.
+- `Model Friendly Name`: Optional name to display in results.
+- `API Key`: Optional key if the server requires it.
 
 ---
 
@@ -53,6 +54,7 @@ When using the **Custom** provider:
 
 - `Server URL` (e.g., `http://localhost:11434`)
 - `Model Name` (e.g., `llama3.2-vision`, `llava`)
+- `Model Friendly Name` (optional)
 
 ⚠️ You must specify a valid vision-capable model.
 
@@ -60,6 +62,7 @@ When using the **Custom** provider:
 
 - `Server URL` (e.g., `http://localhost:1234`)
 - `Model Name` (e.g., `google/gemma-3-4b`, `qwen/qwen2.5-vl-7b`)
+- `Model Friendly Name` (optional)
 
 ⚠️ You must specify a valid vision-capable model.
 
@@ -83,7 +86,7 @@ Supports:
 Example:
 
 ```md
-### Extracted at {{YYYY-MM-DD HH:mm:ss}}
+### Extracted on {{YYYY-MM-DD}} at {{HH:mm:ss}}
 
 ```
 
@@ -99,29 +102,32 @@ Example:
 
 ```md
 
+Extracted using {{provider.name}} {{model.name}}
 ---
 
 ```
 
 ### Output to New Note
 
-If enabled, the extracted text will be saved to a new note
-instead of replacing the image inline.
+- **Output to New Note**  
+  If enabled, the extraction results will be saved to a new note
+  instead of appending to the current note.
 
-Additional options will appear:
+  Additional options will appear:
 
 - **Note folder path**  
-  Folder where the new note will be saved.  
+  Folder to save the extraction results.  
   Relative to vault root (e.g., `OCR Notes`).  
-  Supports `{{moment.js}}` date formatting.
+  Supports `{{placeholder}}` variables (see [Templating](./Templating.md) for details).
 
 - **Note name template**  
-  The name of the generated note.  
-  Example: `Extracted OCR {{YYYY-MM-DD}}`
+  Template for the filename of the output note.  
+  Example: `OCR {{YYYY-MM-DD}} - {{image.name}}`
+  Supports `{{placeholder}}` variables (see [Templating](./Templating.md) for details).
 
-- **Append if file exists**  
-   If enabled, appends new text to an existing note with the same name
-  instead of creating a new one.
+- **Batch append if file exists**  
+   If enabled, appends to the note if it already exists instead of
+  creating a new one.
 
 ---
 
@@ -152,7 +158,7 @@ Supports:
 Example:
 
 ```md
-### Extracted at {{YYYY-MM-DD HH:mm:ss}}
+### Extracted on {{YYYY-MM-DD}} at {{HH:mm:ss}}
 
 ```
 
@@ -185,6 +191,8 @@ Example:
 
 ```md
 
+{{image.name}}.{{image.extension}}
+
 ---
 
 ```
@@ -204,7 +212,7 @@ End of extracted text for {{provider.name}} {{model.name}}
 
 ```
 
-### Output Settings
+### Batch Output Settings
 
 - **Output to New Note**  
   If enabled, the batch extraction results will be saved to a new note
