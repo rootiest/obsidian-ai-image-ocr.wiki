@@ -12,6 +12,7 @@ This plugin allows you to extract text from images using powerful AI models
 - [Basic Usage](./Usage)
 - [Tips & Notes](./Tips)
 - [Template Placeholder Reference](./Templating)
+- [Privacy & Anonymity](./Privacy)
 
 ---
 
