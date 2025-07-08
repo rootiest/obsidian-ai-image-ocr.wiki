@@ -19,7 +19,7 @@ installed, you can install this plugin using the BRAT plugin manager:
    checkbox to enable the plugin immediately after installation.
 4. Click `Add plugin`
 
-## 🧪 Manual Installation (Beta Releases)
+## Manual Installation (Beta Releases)
 
 1. Download the latest release `.zip` from the
    [Releases page](https://github.com/rootiest/obsidian-ai-image-ocr/releases).
