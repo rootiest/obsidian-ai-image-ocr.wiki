@@ -39,7 +39,7 @@ The following list shows the placeholders that are currently available:
 
 ### Embed Original Image
 
-> Implemented in version 0.8.5
+> As of version 0.9.0
 
 - `{{image.image}}` — Embed image file in output
 

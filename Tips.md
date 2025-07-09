@@ -56,7 +56,7 @@ Here are rough estimates of token costs for various image sizes:
 
 ### Automation
 
-> *As of version 0.9.0*
+> _Available starting in version 1.0.0_
 
 New features will allow the plugin to:
 
@@ -70,10 +70,10 @@ New features will allow the plugin to:
 > - **Gemini** models offer a built-in API function for accurate token counts.
 > - **OpenAI** provides a library for local estimation, but the API itself
 >   does not support token inspection.  
-> Support for Gemini token estimation will be included in v0.9.0.  
 > OpenAI support may be added in a future release.  
 > Other providers (including OpenAI-compatible and local models) may not
 > be supported.
+>    → Support for Gemini token estimation is planned for v1.0.0
 
 ## Prompt Customization
 
