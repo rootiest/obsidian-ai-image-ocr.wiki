@@ -2,9 +2,78 @@
 
 ## Token Limits
 
-- Large batches of images may exceed your AI model's token limit.
-- If you encounter errors, try processing fewer images or
-  wait for automatic splitting support in a future release.
+- Large batches of images may exceed the token limits of your selected
+  AI model.
+- If you encounter errors, try processing fewer images or wait for
+  automatic batch splitting in a future release.
+
+### Gemini Models
+
+Gemini models offer significantly higher token limits than most others.  
+For example, **Gemini Flash 2.5** supports input sizes up to **1,048,576
+tokens**. Additionally, image token costs are much lower in Gemini compared
+to other models — you can typically attach around **1,000 images** to a
+single request (assuming an average resolution of 1536×864 pixels).
+
+> Gemini enforces a **hard limit of 3,000 images per request**, regardless of
+> the token total.
+
+Image token costs in Gemini are calculated using **tiles**, where each tile
+is a 768×768 square. Larger images are priced based on the number of tiles
+needed to cover them.
+
+- **Each tile costs exactly 258 tokens**, even if only partially filled.
+
+The table below shows approximate image counts per request for various
+average sizes:
+
+| Tiles/Image | Max Images | Image Dimensions         |
+| ----------- | ---------- | ------------------------ |
+| 1           | 3000       | 768 × 432                |
+| 2           | 2031       | 1365 × 768               |
+| 3           | 1354       | 1536 × 864               |
+| 4           | 1016       | 1536 × 864 (2×2 tiles)   |
+| 6           | 677        | 2304 × 1296              |
+| 9           | 451        | 2304 × 1296 (3×3 tiles)  |
+| 16          | 253        | 3072 × 1728              |
+
+### OpenAI Models
+
+OpenAI does not publicly disclose their image token pricing.  
+Estimates are based on experimental data and are subject to change.
+
+The **GPT-4o** model supports up to **128,000 tokens** of input.
+
+Here are rough estimates of token costs for various image sizes:
+
+| Image Size  | Estimated Token Cost |
+| ----------- | -------------------- |
+| 512 × 512   | ~750 tokens          |
+| 640 × 640   | ~900–1100 tokens     |
+| 1024 × 1024 | ~1500–2000 tokens    |
+
+> These values are approximations. Actual token usage may vary.
+
+### Automation
+
+> *As of version 0.9.0*
+
+New features will allow the plugin to:
+
+- **Estimate token count** before submitting a request.
+- **Automatically detect token limits** for the selected model.
+- **Split large image batches** into smaller requests that stay within
+  the model’s limits.
+
+> [!NOTE]
+> Token estimation is only supported by select providers:  
+> - **Gemini** models offer a built-in API function for accurate token counts.
+> - **OpenAI** provides a library for local estimation, but the API itself
+>   does not support token inspection.  
+> Support for Gemini token estimation will be included in v0.9.0.  
+> OpenAI support may be added in a future release.  
+> Other providers (including OpenAI-compatible and local models) may not
+> be supported.
 
 ## Prompt Customization
 
