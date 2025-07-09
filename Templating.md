@@ -37,6 +37,19 @@ The following list shows the placeholders that are currently available:
 - `{{embed.url}}` — Image embed URL (if available)
 - `{{embed.path}}` — Image embed path (if available)
 
+### Embed Original Image
+
+> Implemented in version 0.8.5
+
+- `{{image.image}}` — Embed image file in output
+
+> [!NOTE]
+> This is only compatible with the header/footer templates
+> (not filename or file path)  
+> The image will be placed in the default attachments folder and
+> an embed will be generated in the template.  
+> Images are ***only*** attached when they are used in this placeholder.
+
 ### Date-Times
 
 Templated fields in the plugin settings support
