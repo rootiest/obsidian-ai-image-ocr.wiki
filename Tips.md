@@ -27,15 +27,15 @@ needed to cover them.
 The table below shows approximate image counts per request for various
 average sizes:
 
-| Tiles/Image | Max Images | Image Dimensions         |
-| ----------- | ---------- | ------------------------ |
-| 1           | 3000       | 768 × 432                |
-| 2           | 2031       | 1365 × 768               |
-| 3           | 1354       | 1536 × 864               |
-| 4           | 1016       | 1536 × 864 (2×2 tiles)   |
-| 6           | 677        | 2304 × 1296              |
-| 9           | 451        | 2304 × 1296 (3×3 tiles)  |
-| 16          | 253        | 3072 × 1728              |
+| Tiles/Image | Max Images | Image Dimensions        |
+| ----------- | ---------- | ----------------------- |
+| 1           | 3000       | 768 × 432               |
+| 2           | 2031       | 1365 × 768              |
+| 3           | 1354       | 1536 × 864              |
+| 4           | 1016       | 1536 × 864 (2×2 tiles)  |
+| 6           | 677        | 2304 × 1296             |
+| 9           | 451        | 2304 × 1296 (3×3 tiles) |
+| 16          | 253        | 3072 × 1728             |
 
 ### OpenAI Models
 
@@ -58,22 +58,26 @@ Here are rough estimates of token costs for various image sizes:
 
 > _Available starting in version 1.0.0_
 
-New features will allow the plugin to:
+The plugin will include new automation features to help manage large image
+batches more intelligently:
 
-- **Estimate token count** before submitting a request.
-- **Automatically detect token limits** for the selected model.
-- **Split large image batches** into smaller requests that stay within
-  the model’s limits.
+- **Estimate token usage** before sending a request
+- **Automatically detect token limits** for the selected model
+- **Split large batches** into smaller requests that stay within the model's limits
+- **Use one request per image** for non-Gemini models, where batching is
+  typically not viable
 
 > [!NOTE]
-> Token estimation is only supported by select providers:  
-> - **Gemini** models offer a built-in API function for accurate token counts.
-> - **OpenAI** provides a library for local estimation, but the API itself
->   does not support token inspection.  
-> OpenAI support may be added in a future release.  
-> Other providers (including OpenAI-compatible and local models) may not
-> be supported.
+> Token estimation is only available for select providers:
+>
+> - **Gemini** models support accurate token counts
+>   via a built-in API function  
 >    → Support for Gemini token estimation is planned for v1.0.0
+> - **OpenAI** offers a local estimation library,
+>   but the API does not expose token counts  
+>   → OpenAI support may be added in a future release
+> - **Other providers** (including local models and OpenAI-compatible APIs)
+>   may not support token estimation
 
 ## Prompt Customization
 
@@ -88,11 +92,16 @@ You can enter a custom prompt that guides the model to extract specific informat
 
 ## Batched Images Prompt
 
-When processing batched images, the plugin attempts to use a single API request to handle as many images as possible at once in order to reduce API costs.
+When processing batched images, the plugin attempts to use a single API request
+to handle as many images as possible at once in order to reduce API costs.
 
-To correctly extract and separate the text for each image from the combined response, the language model must be instructed to wrap each image’s output in predefined markers.
+To correctly extract and separate the text for each image
+from the combined response, the language model must be instructed
+to wrap each image’s output in predefined markers.
 
-To ensure consistency, this instruction is hard-coded and automatically appended to both the default and any custom prompt. The appended text is:
+To ensure consistency, this instruction is hard-coded and
+automatically appended to both the default and any custom prompt.
+The appended text is:
 
 ```text
 For each image, wrap the response using the following format:
@@ -104,12 +113,19 @@ For each image, wrap the response using the following format:
 Repeat this for each image.
 ```
 
-This text cannot be customized. It will always be appended to any custom prompt you provide.
+This text cannot be customized.
+It will always be appended to any custom prompt you provide.
 
-If the language model fails to include these markers—either due to an oversight or because your custom prompt overrides the instruction—the batch will be treated as a single image, and the output will be processed accordingly.
+If the language model fails to include these markers—either due to
+an oversight or because your custom prompt overrides the instruction—the batch
+will be treated as a single image, and the output will be processed accordingly.
 
 > [!NOTE]
-> If your image contains the literal strings `--- BEGIN IMAGE: ---` or `--- END IMAGE ---`, they may be misinterpreted as delimiters by the parser. This is unlikely with most handwritten or printed text, but it’s important to be aware that we cannot distinguish between model-inserted delimiters and identical extracted text.
+> If your image contains the literal strings `--- BEGIN IMAGE: ---`
+> or `--- END IMAGE ---`, they may be misinterpreted as delimiters by the parser.
+> This is unlikely with most handwritten or printed text, but it’s important to
+> be aware that we cannot distinguish between model-inserted delimiters
+> and identical extracted text.
 
 ## File and Folder Naming
 
